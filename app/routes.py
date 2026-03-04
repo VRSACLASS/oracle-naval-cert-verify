@@ -61,7 +61,7 @@ def add_certificate():
 
 @main_bp.route('/qrcode/<cert_number>')
 def generate_qr(cert_number):
-    verify_url = f'https://vertexmarine.in/verify?cert={cert_number}'
+    verify_url = f'https://verify.vertexmarine.in/verify?cert={cert_number}'
 
     qr = qrcode.QRCode(version=1, box_size=10, border=4)
     qr.add_data(verify_url)

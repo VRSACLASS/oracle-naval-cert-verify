@@ -33,9 +33,13 @@ app/
 - Add/delete certificates
 - Sample data seeded on first run (5 certificates)
 
+## Deployment
+- Production server: gunicorn on port 5000 (autoscale deployment)
+- Custom domain: `verify.vertexmarine.in` (requires CNAME DNS setup)
+
 ## QR Code Behavior
-- QR codes encode URLs pointing to `https://vertexmarine.in/verify?cert=<certificate_number>`
-- When scanned, the QR code opens the verification page on vertexmarine.in
+- QR codes encode URLs pointing to `https://verify.vertexmarine.in/verify?cert=<certificate_number>`
+- When scanned, the QR code opens the verification page on verify.vertexmarine.in
 
 ## Certificate Fields
 - Certificate Number (unique)
