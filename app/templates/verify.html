@@ -40,6 +40,10 @@
                     <span class="detail-value">{{ certificate['issue_date'] }}</span>
                 </div>
                 <div class="detail-row">
+                    <span class="detail-label">Expiry Date</span>
+                    <span class="detail-value">{{ certificate['expiry_date'] }}</span>
+                </div>
+                <div class="detail-row">
                     <span class="detail-label">Status</span>
                     <span class="detail-value">
                         <span class="status-badge status-{{ certificate['status']|lower }}">

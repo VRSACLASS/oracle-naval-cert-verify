@@ -37,17 +37,18 @@ def add_certificate():
         vessel_name = request.form.get('vessel_name', '').strip()
         imo_number = request.form.get('imo_number', '').strip()
         issue_date = request.form.get('issue_date', '').strip()
+        expiry_date = request.form.get('expiry_date', '').strip()
         status = request.form.get('status', 'Valid').strip()
 
-        if not all([cert_number, vessel_name, imo_number, issue_date]):
+        if not all([cert_number, vessel_name, imo_number, issue_date, expiry_date]):
             flash('All fields are required.', 'error')
             return render_template('add_certificate.html')
 
         db = get_db()
         try:
             db.execute(
-                'INSERT INTO certificates (certificate_number, vessel_name, imo_number, issue_date, status) VALUES (?, ?, ?, ?, ?)',
-                (cert_number, vessel_name, imo_number, issue_date, status)
+                'INSERT INTO certificates (certificate_number, vessel_name, imo_number, issue_date, expiry_date, status) VALUES (?, ?, ?, ?, ?, ?)',
+                (cert_number, vessel_name, imo_number, issue_date, expiry_date, status)
             )
             db.commit()
             flash('Certificate added successfully.', 'success')
@@ -60,7 +61,7 @@ def add_certificate():
 
 @main_bp.route('/qrcode/<cert_number>')
 def generate_qr(cert_number):
-    verify_url = request.url_root.rstrip('/') + url_for('main.verify', cert=cert_number)
+    verify_url = f'https://vertexmarine.in/verify?cert={cert_number}'
 
     qr = qrcode.QRCode(version=1, box_size=10, border=4)
     qr.add_data(verify_url)

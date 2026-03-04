@@ -28,23 +28,29 @@ def init_db(app):
                 vessel_name TEXT NOT NULL,
                 imo_number TEXT NOT NULL,
                 issue_date TEXT NOT NULL,
+                expiry_date TEXT NOT NULL DEFAULT '',
                 status TEXT NOT NULL DEFAULT 'Valid',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         ''')
         db.commit()
 
+        columns = [row[1] for row in db.execute('PRAGMA table_info(certificates)').fetchall()]
+        if 'expiry_date' not in columns:
+            db.execute("ALTER TABLE certificates ADD COLUMN expiry_date TEXT NOT NULL DEFAULT ''")
+            db.commit()
+
         cursor = db.execute('SELECT COUNT(*) FROM certificates')
         if cursor.fetchone()[0] == 0:
             sample_data = [
-                ('CERT-2024-001', 'MV Ocean Star', 'IMO 9876543', '2024-01-15', 'Valid'),
-                ('CERT-2024-002', 'SS Pacific Voyager', 'IMO 1234567', '2024-03-20', 'Valid'),
-                ('CERT-2024-003', 'MV Atlantic Runner', 'IMO 5678901', '2024-06-10', 'Expired'),
-                ('CERT-2024-004', 'SS Northern Light', 'IMO 2345678', '2024-09-05', 'Valid'),
-                ('CERT-2024-005', 'MV Southern Cross', 'IMO 3456789', '2024-11-22', 'Revoked'),
+                ('CERT-2024-001', 'MV Ocean Star', 'IMO 9876543', '2024-01-15', '2025-01-15', 'Valid'),
+                ('CERT-2024-002', 'SS Pacific Voyager', 'IMO 1234567', '2024-03-20', '2025-03-20', 'Valid'),
+                ('CERT-2024-003', 'MV Atlantic Runner', 'IMO 5678901', '2024-06-10', '2025-06-10', 'Expired'),
+                ('CERT-2024-004', 'SS Northern Light', 'IMO 2345678', '2024-09-05', '2025-09-05', 'Valid'),
+                ('CERT-2024-005', 'MV Southern Cross', 'IMO 3456789', '2024-11-22', '2025-11-22', 'Revoked'),
             ]
             db.executemany(
-                'INSERT INTO certificates (certificate_number, vessel_name, imo_number, issue_date, status) VALUES (?, ?, ?, ?, ?)',
+                'INSERT INTO certificates (certificate_number, vessel_name, imo_number, issue_date, expiry_date, status) VALUES (?, ?, ?, ?, ?, ?)',
                 sample_data
             )
             db.commit()

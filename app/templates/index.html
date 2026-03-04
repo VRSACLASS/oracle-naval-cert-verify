@@ -17,6 +17,7 @@
                 <th>Vessel Name</th>
                 <th>IMO Number</th>
                 <th>Issue Date</th>
+                <th>Expiry Date</th>
                 <th>Status</th>
                 <th>QR Code</th>
                 <th>Actions</th>
@@ -29,6 +30,7 @@
                 <td>{{ cert['vessel_name'] }}</td>
                 <td>{{ cert['imo_number'] }}</td>
                 <td>{{ cert['issue_date'] }}</td>
+                <td>{{ cert['expiry_date'] }}</td>
                 <td>
                     <span class="status-badge status-{{ cert['status']|lower }}">
                         {{ cert['status'] }}

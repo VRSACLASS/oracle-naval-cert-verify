@@ -33,9 +33,14 @@ app/
 - Add/delete certificates
 - Sample data seeded on first run (5 certificates)
 
+## QR Code Behavior
+- QR codes encode URLs pointing to `https://vertexmarine.in/verify?cert=<certificate_number>`
+- When scanned, the QR code opens the verification page on vertexmarine.in
+
 ## Certificate Fields
 - Certificate Number (unique)
 - Vessel Name
 - IMO Number
 - Issue Date
+- Expiry Date
 - Status (Valid / Expired / Revoked)
