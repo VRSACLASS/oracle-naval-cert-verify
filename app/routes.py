@@ -21,7 +21,7 @@ def login_required(f):
 
 @main_bp.route('/')
 def index():
-    return redirect(url_for('main.verify'))
+    return render_template('verify.html', certificate=None, searched=False)
 
 
 @main_bp.route('/verify')
@@ -45,8 +45,8 @@ def admin_login():
         return redirect(url_for('main.dashboard'))
 
     if request.method == 'POST':
-        password = request.form.get('password', '')
-        admin_password = os.environ.get('ADMIN_PASSWORD', '')
+        password = request.form.get('password', '').strip()
+        admin_password = os.environ.get('ADMIN_PASSWORD', '').strip()
 
         if admin_password and password == admin_password:
             session['admin_logged_in'] = True
