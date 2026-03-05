@@ -29,6 +29,7 @@ def init_db(app):
                 imo_number TEXT NOT NULL,
                 issue_date TEXT NOT NULL,
                 expiry_date TEXT NOT NULL DEFAULT '',
+                serial_no TEXT NOT NULL DEFAULT '',
                 status TEXT NOT NULL DEFAULT 'Valid',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
@@ -38,6 +39,9 @@ def init_db(app):
         columns = [row[1] for row in db.execute('PRAGMA table_info(certificates)').fetchall()]
         if 'expiry_date' not in columns:
             db.execute("ALTER TABLE certificates ADD COLUMN expiry_date TEXT NOT NULL DEFAULT ''")
+            db.commit()
+        if 'serial_no' not in columns:
+            db.execute("ALTER TABLE certificates ADD COLUMN serial_no TEXT NOT NULL DEFAULT ''")
             db.commit()
 
         cursor = db.execute('SELECT COUNT(*) FROM certificates')

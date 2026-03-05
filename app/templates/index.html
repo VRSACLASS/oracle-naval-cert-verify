@@ -16,6 +16,7 @@
                 <th>Certificate Number</th>
                 <th>Vessel Name</th>
                 <th>IMO Number</th>
+                <th>Serial No</th>
                 <th>Issue Date</th>
                 <th>Expiry Date</th>
                 <th>Status</th>
@@ -29,6 +30,7 @@
                 <td><strong>{{ cert['certificate_number'] }}</strong></td>
                 <td>{{ cert['vessel_name'] }}</td>
                 <td>{{ cert['imo_number'] }}</td>
+                <td>{{ cert['serial_no'] if cert['serial_no'] else '-' }}</td>
                 <td>{{ cert['issue_date'] }}</td>
                 <td>{{ cert['expiry_date'] }}</td>
                 <td>

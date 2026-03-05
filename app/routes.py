@@ -38,6 +38,7 @@ def add_certificate():
         imo_number = request.form.get('imo_number', '').strip()
         issue_date = request.form.get('issue_date', '').strip()
         expiry_date = request.form.get('expiry_date', '').strip()
+        serial_no = request.form.get('serial_no', '').strip()
         status = request.form.get('status', 'Valid').strip()
 
         if not all([cert_number, vessel_name, imo_number, issue_date, expiry_date]):
@@ -47,8 +48,8 @@ def add_certificate():
         db = get_db()
         try:
             db.execute(
-                'INSERT INTO certificates (certificate_number, vessel_name, imo_number, issue_date, expiry_date, status) VALUES (?, ?, ?, ?, ?, ?)',
-                (cert_number, vessel_name, imo_number, issue_date, expiry_date, status)
+                'INSERT INTO certificates (certificate_number, vessel_name, imo_number, issue_date, expiry_date, serial_no, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                (cert_number, vessel_name, imo_number, issue_date, expiry_date, serial_no, status)
             )
             db.commit()
             flash('Certificate added successfully.', 'success')
