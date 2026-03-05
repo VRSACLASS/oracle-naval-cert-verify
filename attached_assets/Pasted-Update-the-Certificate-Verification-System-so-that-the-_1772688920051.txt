@@ -1,0 +1,110 @@
+Update the Certificate Verification System so that the public cannot access the admin dashboard and can only verify certificates, while the administrator can securely add and manage certificates.
+
+System requirements:
+
+1. Public Access (Verification Portal)
+
+* When a user opens the root domain "/", automatically redirect them to "/verify".
+* The public interface should only show the certificate verification page.
+* Users should be able to:
+  • Enter a certificate number
+  • Scan a QR code
+  • View certificate details
+
+
+
+Remove any public links to:
+
+* Dashboard
+* Add Certificate
+* Certificate Management
+
+Only the "Verify Certificate" page should be visible to the public.
+
+2. Admin Panel (Private Access)
+
+Create a secure admin section with the following routes:
+
+/admin → Admin login page
+/dashboard → Certificate management dashboard
+/add_certificate → Form to add new certificate
+
+The dashboard and certificate management pages must require login authentication.
+
+Example structure:
+
+@app.route("/admin")
+def admin_login():
+return render_template("admin_login.html")
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+return render_template("dashboard.html")
+
+3. Certificate Management
+
+Admin must be able to:
+
+* Add new certificate
+* Edit certificate
+* Delete certificate
+* View certificate list
+* Generate QR codes automatically
+
+Certificate fields should include:
+
+* Certificate Number
+* Vessel Name
+* IMO Number
+* Serial Number(optional ,for eiapp)
+* Issue Date
+* Expiry Date
+* Status
+
+4. Automatic QR Code Generation
+
+Whenever a new certificate is created, the system must automatically generate a QR code that links to:
+
+https://verify.vertexmarine.in/verify?cert=CERTIFICATE_NUMBER
+
+
+
+5. Navigation
+
+Public Navbar:
+
+* Verify Certificate
+
+Admin Navbar (after login):
+
+* Dashboard
+* Add Certificate
+* Certificate List
+* Logout
+
+6. Security
+
+The following routes must be private and accessible only after admin login:
+
+/dashboard
+/add_certificate
+/delete_certificate
+/edit_certificate
+
+If an unauthenticated user tries to access them, redirect to /admin login.
+
+7. Final System Behavior
+
+Public users visiting:
+https://verify.vertexmarine.in
+
+Should only see the certificate verification portal.
+
+Administrators should log in at:
+https://verify.vertexmarine.in/admin
+
+From there they can manage certificates and generate QR codes.
+
+Goal:
+Create a secure certificate verification system where the public can only verify certificates, while administrators have a protected dashboard to manage certificates.

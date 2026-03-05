@@ -273,6 +273,7 @@ dependencies = [
     { name = "gunicorn" },
     { name = "pillow" },
     { name = "qrcode" },
+    { name = "werkzeug" },
 ]
 
 [package.metadata]
@@ -281,6 +282,7 @@ requires-dist = [
     { name = "gunicorn", specifier = ">=25.1.0" },
     { name = "pillow", specifier = ">=12.1.1" },
     { name = "qrcode", specifier = ">=8.2" },
+    { name = "werkzeug", specifier = ">=3.1.6" },
 ]
 
 [[package]]
