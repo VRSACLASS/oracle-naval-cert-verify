@@ -145,7 +145,7 @@ def edit_certificate(cert_id):
 
 @main_bp.route('/qrcode/<cert_number>')
 def generate_qr(cert_number):
-    verify_url = f'https://hellenicclass.com/verify?cert={cert_number}'
+    verify_url = f'https://verify.hellenicclass.com/verify?cert={cert_number}'
 
     qr = qrcode.QRCode(version=1, box_size=10, border=4)
     qr.add_data(verify_url)

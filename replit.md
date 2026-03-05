@@ -46,14 +46,14 @@ app/
 
 ## Deployment
 - Production server: gunicorn on port 5000 (autoscale deployment)
-- Custom domain: `hellenicclass.com` (requires DNS setup)
+- Custom domain: `verify.hellenicclass.com` (requires DNS setup)
 
 ## Environment Secrets
 - `ADMIN_PASSWORD` - Password for admin login
 - `SESSION_SECRET` - Flask session secret key
 
 ## QR Code Behavior
-- QR codes encode URLs pointing to `https://hellenicclass.com/verify?cert=<certificate_number>`
+- QR codes encode URLs pointing to `https://verify.hellenicclass.com/verify?cert=<certificate_number>`
 
 ## Certificate Fields
 - Certificate Number (unique)
